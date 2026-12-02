@@ -121,6 +121,7 @@ h3{font-size:1.18rem;letter-spacing:-.02em}
 .article-cover{margin:26px 0 42px;aspect-ratio:16/9;border:1px solid var(--line);background:linear-gradient(135deg,#102016,#08110d)}
 .prose{font-size:1.32rem;line-height:1.7}
 .prose h2{font-size:2rem;margin-top:58px}
+.prose h3.prose-sub{font-size:1.5rem;margin:38px 0 14px;letter-spacing:.2px}
 .prose p{color:#ced7d0;margin-bottom:20px}
 .media-block{margin:34px 0;border:1px solid var(--line);background:var(--panel);aspect-ratio:16/9;display:grid;place-items:center;color:#6f8173}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
