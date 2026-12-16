@@ -393,9 +393,10 @@ if (navWrap) navWrap.insertBefore(langSwitcher, navToggle || navWrap.lastChild);
 function applyLanguage(lang) {
   const dict = translations[lang] || {};
   translatableTextNodes.forEach(({node,key,leading,trailing}) => {
-    node.nodeValue = leading + (lang === 'en' ? key : (dict[key] || key)) + trailing;
+    node.nodeValue = leading + (lang === 'en' ? key : (node.parentElement?.dataset?.[lang] || dict[key] || key)) + trailing;
   });
   document.documentElement.lang = lang;
+  document.dispatchEvent(new Event('languagechange'));
   document.title = lang === 'en' ? originalTitle : (pageTitleTranslations[lang]?.[originalTitle] || originalTitle);
   langSwitcher.querySelectorAll('button').forEach(btn => {
     const active = btn.dataset.lang === lang;
@@ -504,3 +505,32 @@ document.querySelectorAll('[data-featured-rotator]').forEach((rotator) => {
   show(0);
   start();
 });
+
+// Menu and in-page navigation
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav?.classList.contains('open')) {
+    toggle.click();
+    toggle.focus();
+  }
+});
+
+const subject = document.querySelector('.contact-form [name=subject]');
+const selectedService = new URLSearchParams(location.search).get('service');
+if (subject && selectedService && !subject.value) {
+  const match = document.querySelector('[data-services]')?.dataset.services;
+  if (match) subject.value = JSON.parse(match).find(item => item.id === selectedService)?.title[0] || '';
+}
+
+const search = document.querySelector('#archive-search');
+if (search) {
+  const cards = [...document.querySelectorAll('.analysis-archive-grid .analysis-card')];
+  const fold = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const filter = () => {
+    const query = fold(search.value.trim());
+    for (const card of cards) card.hidden = !fold(card.textContent + ' ' + card.pathname).includes(query);
+    document.querySelector('#archive-count').textContent = cards.filter(c => !c.hidden).length + ' / ' + cards.length;
+  };
+  search.addEventListener('input', filter);
+  document.addEventListener('languagechange', filter);
+  filter();
+}

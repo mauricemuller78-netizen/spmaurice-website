@@ -3,7 +3,9 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
-const routes = Object.keys(require('./archive.json'));
+const catalog = require('../tools/services.json');
+const services = catalog.map(item => '/services/' + item.id.replaceAll('_','-') + '/');
+const routes = [...Object.keys(require('./archive.json')), '/services/', ...services];
 const files = new Set(execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0'));
 const origin = 'https://archive.test';
 
@@ -33,6 +35,10 @@ async function run(browser) {
         await button.evaluate(el => el.click());
         assert.equal(await button.getAttribute('aria-pressed'), 'true');
         assert.equal(await page.locator('html').getAttribute('lang'), lang);
+        if (services.includes(route)) {
+          const index = ['en','de','es'].indexOf(lang);
+          assert.equal(await page.locator('h1').innerText(), catalog[services.indexOf(route)].title[index]);
+        }
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         assert.ok(overflow <= 1, [route, width, lang, overflow].join(' '));
       }
@@ -43,6 +49,19 @@ async function run(browser) {
     })));
   }
 
+  await page.goto(origin + '/analysis/');
+  await page.fill('#archive-search','Liverpool');
+  assert.equal(await page.locator('.analysis-archive-grid .analysis-card:visible').count(), 1);
+  await page.locator('.nav-toggle').click();
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.nav-toggle').getAttribute('aria-expanded'), 'false');
+  for (const [i, item] of catalog.entries()) {
+    await page.goto(origin + services[i]);
+    if (item.available) {
+      await page.locator('.brief .primary').click();
+      assert.equal(await page.locator('[name=subject]').inputValue(), item.title[0]);
+    } else assert.equal(await page.locator('.brief .primary').count(), 0);
+  }
   await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {
     get() { throw new DOMException('Storage blocked', 'SecurityError'); }
   }));
