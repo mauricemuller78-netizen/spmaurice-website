@@ -53,6 +53,10 @@ h1{
   margin-bottom:28px
 }
 h1 span{color:var(--accent)}
+.hero-grid h1{overflow-wrap:anywhere}
+@media(max-width:380px){
+  .hero-grid h1{font-size:min(3.2rem,12.5vw)}
+}
 h2{font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-.04em;margin-bottom:22px}
 h3{font-size:1.18rem;letter-spacing:-.02em}
 .hero-copy{font-size:1.06rem;color:var(--muted);max-width:680px}

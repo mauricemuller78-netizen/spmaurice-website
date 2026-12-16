@@ -383,6 +383,7 @@ while (textWalker.nextNode()) {
 
 const langSwitcher = document.createElement('div');
 langSwitcher.className = 'lang-switcher';
+langSwitcher.setAttribute('role', 'group');
 langSwitcher.setAttribute('aria-label', 'Language');
 langSwitcher.innerHTML = '<button type="button" data-lang="en">EN</button><button type="button" data-lang="de">DE</button><button type="button" data-lang="es">ES</button>';
 const navWrap = document.querySelector('.nav-wrap');
@@ -396,12 +397,31 @@ function applyLanguage(lang) {
   });
   document.documentElement.lang = lang;
   document.title = lang === 'en' ? originalTitle : (pageTitleTranslations[lang]?.[originalTitle] || originalTitle);
-  document.querySelectorAll('.lang-switcher button').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
-  localStorage.setItem('spmaurice-language', lang);
+  langSwitcher.querySelectorAll('button').forEach(btn => {
+    const active = btn.dataset.lang === lang;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
 }
 
-langSwitcher.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => applyLanguage(btn.dataset.lang)));
-applyLanguage(localStorage.getItem('spmaurice-language') || 'en');
+const languageKey = 'spmaurice-language';
+let initialLanguage = 'en';
+try {
+  const saved = localStorage.getItem(languageKey);
+  if (['en', 'de', 'es'].includes(saved)) initialLanguage = saved;
+} catch {
+  // Storage may be disabled. Keep the page and galleries interactive.
+}
+applyLanguage(initialLanguage);
+
+langSwitcher.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+  applyLanguage(btn.dataset.lang);
+  try {
+    localStorage.setItem(languageKey, btn.dataset.lang);
+  } catch {
+    // The selection still applies to the current page.
+  }
+}));
 
 
 document.querySelectorAll('[data-player-data-slideshow]').forEach((gallery) => {
