@@ -44,3 +44,5 @@ writeFileSync('index.html',home.replace(/<!--catalog-->[\s\S]*?<!--end-catalog--
 const contact = readFileSync('contact/index.html','utf8').replaceAll('\r\n','\n');
 const options = catalog.filter(x => x.available).map(({id,title}) => ({id,title}));
 writeFileSync('contact/index.html',contact.replace(/<form (?:data-services="[^"]*" )?class="contact-form"/,'<form data-services="'+escape(JSON.stringify(options))+'" class="contact-form"'));
+
+await import('./metadata.mjs');

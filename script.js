@@ -376,6 +376,16 @@ if(footerGrid && nav && !footerGrid.querySelector('nav')) {
   footerGrid.append(links);
 }
 
+// Stable keys for shared UI. Existing article dictionaries remain the fallback.
+const uiCopy = {
+  home:{de:'Start',es:'Inicio'}, services:{de:'Leistungen',es:'Servicios'},
+  analysis:{de:'Analysen',es:'Análisis'}, scouting:{de:'Scouting',es:'Scouting'},
+  about:{de:'Über mich',es:'Sobre mí'}, contact:{de:'Kontakt',es:'Contacto'}
+};
+document.querySelectorAll('.nav a, .footer-nav a').forEach(a=>{
+  const label=a.querySelector('span')||a;
+  label.dataset.copy=a.pathname.split('/')[1]||'home';
+});
 const originalTitle = document.title;
 const translatableTextNodes = [];
 const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
@@ -417,11 +427,13 @@ function applyLanguage(lang) {
   [nav,document.querySelector('.footer-nav'),toggle,langSwitcher].forEach((el,i)=>
     el?.setAttribute('aria-label',labels[lang][i]));
   translatableTextNodes.forEach(({node,key,leading,trailing}) => {
-    node.nodeValue = leading + (lang === 'en' ? key : (node.parentElement?.dataset?.[lang] || dict[key] || key)) + trailing;
+    node.nodeValue = leading + (lang === 'en' ? key : (uiCopy[node.parentElement?.dataset?.copy]?.[lang] || node.parentElement?.dataset?.[lang] || dict[key] || key)) + trailing;
   });
   document.documentElement.lang = lang;
   document.dispatchEvent(new Event('languagechange'));
-  document.title = lang === 'en' ? originalTitle : (pageTitleTranslations[lang]?.[originalTitle] || originalTitle);
+  const heading=document.querySelector('.service-page h1');
+  document.title = lang === 'en' ? originalTitle : heading
+    ? heading.textContent+' — SPMaurice' : (pageTitleTranslations[lang]?.[originalTitle] || originalTitle);
   langSwitcher.querySelectorAll('button').forEach(btn => {
     const active = btn.dataset.lang === lang;
     btn.classList.toggle('active', active);

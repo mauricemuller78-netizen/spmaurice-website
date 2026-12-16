@@ -1777,3 +1777,11 @@ body:not([class]) .brand::first-letter{color:var(--accent)}
 .pause-rotation{border:0;border-radius:20px;background:none;color:white;cursor:pointer;padding:6px 9px;font-size:.85rem}
 .pause-rotation[aria-pressed=true]{color:#07100c;background:var(--accent)}
 @media(prefers-reduced-motion:reduce){.pause-rotation{display:none}}
+
+/* Keep article copy readable without narrowing the media canvas. */
+.article-shell .prose>p,.article-shell .prose>ul,.article-shell .prose>ol{max-width:76ch}
+.article-shell .prose>p{line-height:1.68}
+.article-shell .prose p,.article-shell .article-hero h1{overflow-wrap:anywhere}
+@media(max-width:680px){
+  .article-shell .prose>p{font-size:clamp(1.05rem,4.7vw,1.25rem)}
+}
