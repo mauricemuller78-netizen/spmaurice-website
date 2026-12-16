@@ -1,13 +1,30 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analysis — SPMaurice</title><link rel="stylesheet" href="/styles.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analysis — SPMaurice</title><link rel="stylesheet" href="/styles.css"><meta name="description" content="Search my archive of tactical football analysis by club, season or topic."><!--share-->
+<link rel="canonical" href="https://spmaurice-website.vercel.app/analysis/">
+<meta property="og:url" content="https://spmaurice-website.vercel.app/analysis/">
+<meta property="og:site_name" content="SPMaurice">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Analysis — SPMaurice">
+<meta property="og:description" content="Search my archive of tactical football analysis by club, season or topic.">
+<meta name="twitter:card" content="summary">
+<!--end-share--></head>
 <body>
-<header class="site-header"><div class="shell nav-wrap"><a class="brand" href="/">SPMaurice</a><button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button><nav class="nav"><a href="/">Home</a><a class="active" href="/analysis/">Analysis</a><a href="/scouting/">Scouting</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<header class="site-header"><div class="shell nav-wrap"><a class="brand" href="/">SPMaurice</a><button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button><nav class="nav"><a href="/">Home</a><a href="/services/"><span data-de="Leistungen" data-es="Servicios">Services</span></a><a class="active" href="/analysis/">Analysis</a><a href="/scouting/">Scouting</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
 <main>
-<section class="page-hero shell"><div class="eyebrow">The Analysis Archive</div><h1>Tactical Analysis</h1><p class="page-copy">Detailed studies of teams, matches, tactical concepts and competitions, focusing on the structures, decisions and collective behaviours that shape the game.</p>
+<section class="page-hero shell"><div class="eyebrow">The Analysis Archive</div><h1><span data-de="Analysen und Scouting" data-es="Análisis y scouting">Analysis &amp; scouting</span></h1><p class="page-copy">Detailed studies of teams, matches, tactical concepts and competitions, focusing on the structures, decisions and collective behaviours that shape the game.</p>
 </section>
 <section class="section shell">
+  <form class="archive-filter" role="search">
+    <label class="filter-query"><span data-de="Team, Saison oder Thema suchen" data-es="Buscar equipo, temporada o tema">Find a team, season or topic</span><input type="search" id="archive-search"></label>
+    <label><span data-de="Team" data-es="Equipo">Team</span><select name="team"></select></label>
+    <label><span data-de="Saison" data-es="Temporada">Season</span><select name="season"></select></label>
+    <label><span data-de="Wettbewerb" data-es="Competición">Competition</span><select name="competition"></select></label>
+    <label><span data-de="Analysetyp" data-es="Tipo de análisis">Analysis type</span><select name="type"></select></label>
+    <div><output id="archive-count" aria-live="polite"></output><button type="reset"><span data-de="Filter löschen" data-es="Quitar filtros">Clear filters</span></button></div>
+  </form>
+  <p id="archive-empty" hidden><span data-de="Keine Treffer. Wähle eine andere Saison oder lösche die Filter." data-es="Sin resultados. Prueba otra temporada o quita los filtros.">No results. Try a different season or clear the filters.</span></p>
   <div class="card-grid analysis-archive-grid">
-    <a class="analysis-card" href="/analysis/champions-league-series/">
+    <a class="analysis-card" href="/analysis/champions-league-series/" data-team="" data-season="" data-type="series" data-competition="UEFA Champions League">
       <div class="card-media"><img src="/images/champions-league-series-cover.svg" alt="SPMaurice Champions League Series"></div>
       <div class="card-body">
         <div class="tag">Series</div>
@@ -17,7 +34,7 @@
       </div>
     </a>
 
-    <a class="analysis-card" href="/analysis/psg-2024-26/">
+    <a class="analysis-card" href="/analysis/psg-2024-26/" data-team="Paris Saint-Germain" data-season="2024/25|2025/26" data-type="team" data-competition="UEFA Champions League">
       <div class="card-media"><img src="/images/_M_28379_qieuts.png" alt="Paris Saint-Germain celebrating with the UEFA Champions League trophy"></div>
       <div class="card-body">
         <div class="tag">Team Analysis</div>
@@ -26,7 +43,7 @@
         <div class="card-meta"><span>2026</span><span>Read Analysis →</span></div>
       </div>
     </a>
-    <a class="analysis-card" href="/analysis/real-madrid-2024/">
+    <a class="analysis-card" href="/analysis/real-madrid-2024/" data-team="Real Madrid" data-season="2023/24" data-type="team" data-competition="UEFA Champions League">
       <div class="card-media"><img src="/images/XI4DIZZ7URMA5LUDUSERKVHCIA.jpg" alt="Real Madrid 2024 Champions League winners"></div>
       <div class="card-body">
         <div class="tag">Team Analysis</div>
@@ -35,7 +52,7 @@
         <div class="card-meta"><span>2024</span><span>Read Analysis →</span></div>
       </div>
     </a>
-    <a class="analysis-card" href="/analysis/real-madrid-2022/">
+    <a class="analysis-card" href="/analysis/real-madrid-2022/" data-team="Real Madrid" data-season="2021/22" data-type="team" data-competition="UEFA Champions League">
       <div class="card-media"><img src="/yhj1yptbuf3uy3qj7wu7.avif" alt="Real Madrid 2022 Champions League winners"></div>
       <div class="card-body">
         <div class="tag">Team Analysis</div>
@@ -44,7 +61,7 @@
         <div class="card-meta"><span>2022</span><span>Read Analysis →</span></div>
       </div>
     </a>
-    <a class="analysis-card" href="/analysis/bayern-2020/">
+    <a class="analysis-card" href="/analysis/bayern-2020/" data-team="Bayern Munich" data-season="2019/20" data-type="team" data-competition="UEFA Champions League">
       <div class="card-media"><img src="/images/2020_header.jxl" alt="Bayern Munich celebrating the 2020 Champions League title"></div>
       <div class="card-body">
         <div class="tag">Team Analysis</div>
@@ -53,7 +70,7 @@
         <div class="card-meta"><span>2020</span><span>Read Analysis →</span></div>
       </div>
     </a>
-    <a class="analysis-card" href="/analysis/chelsea-2021/">
+    <a class="analysis-card" href="/analysis/chelsea-2021/" data-team="Chelsea" data-season="2020/21" data-type="team" data-competition="UEFA Champions League">
       <div class="card-media"><img src="/images/5166.webp" alt="Chelsea celebrating the 2021 Champions League title"></div>
       <div class="card-body">
         <div class="tag">Team Analysis</div>
@@ -62,7 +79,7 @@
         <div class="card-meta"><span>2021</span><span>Read Analysis →</span></div>
       </div>
     </a>
-    <a class="analysis-card" href="/analysis/manchester-city-2023/">
+    <a class="analysis-card" href="/analysis/manchester-city-2023/" data-team="Manchester City" data-season="2022/23" data-type="team" data-competition="UEFA Champions League">
       <div class="card-media"><img src="/images/team-celebrating-with-trophy.webp" alt="Manchester City celebrating the 2023 Champions League title"></div>
       <div class="card-body">
         <div class="tag">Team Analysis</div>
@@ -71,7 +88,7 @@
         <div class="card-meta"><span>2023</span><span>Read Analysis →</span></div>
       </div>
     </a>
-    <a class="analysis-card" href="/analysis/liverpool-2019/">
+    <a class="analysis-card" href="/analysis/liverpool-2019/" data-team="Liverpool" data-season="2018/19" data-type="team" data-competition="UEFA Champions League">
       <div class="card-media"><img src="/images/_107201274_gettyimages-1147394018.jpg" alt="Liverpool celebrating the 2019 Champions League title"></div>
       <div class="card-body">
         <div class="tag">Team Analysis</div>
@@ -80,7 +97,16 @@
         <div class="card-meta"><span>2019</span><span>Read Analysis →</span></div>
       </div>
     </a>
+<a class="analysis-card" data-type="scouting" data-competition="Liga MX" data-team="Club Tijuana" data-season="2026/27" href="/scouting/gilberto-mora/">
+  <div class="card-media scouting-card-media"><img src="/images/dfl-obj-j025r8-dfl-clu-j00079-dfl-sea-0001ka.avif" alt="Gilberto Mora"></div>
+  <div class="card-body">
+    <div class="tag">Scouting Report · Gilberto Mora</div>
+    <h3>Gilberto Mora</h3>
+    <p>Club Tijuana · Attacking Midfielder · 18</p>
+    <div class="card-meta"><span>Right-footed</span><span>168 cm</span></div>
+  </div>
+</a>
   </div>
 </section>
 </main>
-<footer class="site-footer"><div class="shell footer-grid"><div><div class="brand">SPMaurice</div><p>Football Tactical Analysis & Scouting</p><a href="mailto:contactspmaurice@gmail.com">contactspmaurice@gmail.com</a></div><nav class="footer-nav"><a href="/">Home</a><a href="/analysis/">Analysis</a><a href="/scouting/">Scouting</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></footer><script src="/script.js"></script></body></html>
+<footer class="site-footer"><div class="shell footer-grid"><div><div class="brand">SPMaurice</div><p>Football Tactical Analysis & Scouting</p><a href="mailto:contactspmaurice@gmail.com">contactspmaurice@gmail.com</a></div><nav class="footer-nav"><a href="/">Home</a><a href="/services/"><span data-de="Leistungen" data-es="Servicios">Services</span></a><a href="/analysis/">Analysis</a><a href="/scouting/">Scouting</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></footer><script src="/script.js"></script></body></html>

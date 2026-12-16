@@ -1,6 +1,14 @@
 const toggle = document.querySelector('.nav-toggle');
 const nav = document.querySelector('.nav');
 if (toggle && nav) {
+  nav.id='site-menu';
+  toggle.setAttribute('aria-controls',nav.id);
+  nav.querySelector('.active')?.setAttribute('aria-current','page');
+  const dismiss = event => {
+    if(nav.classList.contains('open') && !nav.contains(event.target) && !toggle.contains(event.target)) toggle.click();
+  };
+  document.addEventListener('focusin',dismiss);
+  document.addEventListener('click',dismiss);
   toggle.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(open));
@@ -359,6 +367,25 @@ const pageTitleTranslations = {
   }
 };
 
+// Use the same destinations on older articles without duplicating menu controls.
+const footerGrid = document.querySelector('.footer-grid');
+if(footerGrid && nav && !footerGrid.querySelector('nav')) {
+  const links=document.createElement('nav');
+  links.className='footer-nav';
+  for(const a of nav.querySelectorAll('a'))links.append(a.cloneNode(true));
+  footerGrid.append(links);
+}
+
+// Stable keys for shared UI. Existing article dictionaries remain the fallback.
+const uiCopy = {
+  home:{de:'Start',es:'Inicio'}, services:{de:'Leistungen',es:'Servicios'},
+  analysis:{de:'Analysen',es:'Análisis'}, scouting:{de:'Scouting',es:'Scouting'},
+  about:{de:'Über mich',es:'Sobre mí'}, contact:{de:'Kontakt',es:'Contacto'}
+};
+document.querySelectorAll('.nav a, .footer-nav a').forEach(a=>{
+  const label=a.querySelector('span')||a;
+  label.dataset.copy=a.pathname.split('/')[1]||'home';
+});
 const originalTitle = document.title;
 const translatableTextNodes = [];
 const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
@@ -392,11 +419,21 @@ if (navWrap) navWrap.insertBefore(langSwitcher, navToggle || navWrap.lastChild);
 
 function applyLanguage(lang) {
   const dict = translations[lang] || {};
+  const labels = {
+    en:['Main navigation','Footer','Toggle navigation','Language'],
+    de:['Hauptnavigation','Fußzeile','Menü umschalten','Sprache'],
+    es:['Navegación principal','Pie de página','Abrir o cerrar menú','Idioma']
+  };
+  [nav,document.querySelector('.footer-nav'),toggle,langSwitcher].forEach((el,i)=>
+    el?.setAttribute('aria-label',labels[lang][i]));
   translatableTextNodes.forEach(({node,key,leading,trailing}) => {
-    node.nodeValue = leading + (lang === 'en' ? key : (dict[key] || key)) + trailing;
+    node.nodeValue = leading + (lang === 'en' ? key : (uiCopy[node.parentElement?.dataset?.copy]?.[lang] || node.parentElement?.dataset?.[lang] || dict[key] || key)) + trailing;
   });
   document.documentElement.lang = lang;
-  document.title = lang === 'en' ? originalTitle : (pageTitleTranslations[lang]?.[originalTitle] || originalTitle);
+  document.dispatchEvent(new Event('languagechange'));
+  const heading=document.querySelector('.service-page h1');
+  document.title = lang === 'en' ? originalTitle : heading
+    ? heading.textContent+' — SPMaurice' : (pageTitleTranslations[lang]?.[originalTitle] || originalTitle);
   langSwitcher.querySelectorAll('button').forEach(btn => {
     const active = btn.dataset.lang === lang;
     btn.classList.toggle('active', active);
@@ -463,6 +500,8 @@ document.querySelectorAll('[data-featured-rotator]').forEach((rotator) => {
 
   let current = 0;
   let intervalId = null;
+  let paused = false;
+  const pause = rotator.querySelector('[data-pause]');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const show = (index) => {
@@ -485,7 +524,7 @@ document.querySelectorAll('[data-featured-rotator]').forEach((rotator) => {
   };
   const start = () => {
     stop();
-    if (!prefersReducedMotion.matches && !document.hidden && !rotator.matches(':hover') && !rotator.contains(document.activeElement)) {
+    if (!paused && !prefersReducedMotion.matches && !document.hidden && !rotator.matches(':hover') && !rotator.contains(document.activeElement)) {
       intervalId = window.setInterval(() => show(current + 1), 6000);
     }
   };
@@ -494,6 +533,11 @@ document.querySelectorAll('[data-featured-rotator]').forEach((rotator) => {
     show(i);
     start();
   }));
+  pause?.addEventListener('click',()=>{
+    paused=!paused;
+    pause.setAttribute('aria-pressed',String(paused));
+    start();
+  });
   rotator.addEventListener('mouseenter', stop);
   rotator.addEventListener('mouseleave', start);
   rotator.addEventListener('focusin', stop);
@@ -504,3 +548,113 @@ document.querySelectorAll('[data-featured-rotator]').forEach((rotator) => {
   show(0);
   start();
 });
+
+// Menu and in-page navigation
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav?.classList.contains('open')) {
+    toggle.click();
+    toggle.focus();
+  }
+});
+
+const enquiry = document.querySelector('.contact-form');
+if(enquiry){
+  const services = JSON.parse(enquiry.dataset.services);
+  const choice = enquiry.elements.service;
+  const subject = enquiry.elements.subject;
+  const preview = document.querySelector('#mail-preview');
+  const current = new URLSearchParams(location.search).get('service');
+  let previousTitle = '';
+  function updateFields() {
+    const chosen = services.find(item=>item.id===choice.value);
+    const title = chosen?.title[0] || '';
+    if(!subject.value || subject.value===previousTitle) subject.value=title;
+    previousTitle=title;
+    for(const label of enquiry.querySelectorAll('[data-for]')){
+      const show = Boolean(chosen && (label.dataset.for==='*'||label.dataset.for.split(' ').includes(chosen.id)));
+      label.hidden=!show;
+      label.querySelector('input').disabled=!show;
+    }
+    preview.hidden=true;
+  }
+  function translateChoices(){
+    const lang=['en','de','es'].indexOf(document.documentElement.lang);
+    const value=choice.value;
+    choice.replaceChildren(new Option(['General enquiry','Allgemeine Anfrage','Consulta general'][lang],''));
+    for(const service of services) choice.add(new Option(service.title[lang],service.id));
+    choice.value=value;
+    preview.hidden=true;
+  }
+  translateChoices();
+  if(services.some(s=>s.id===current))choice.value=current;
+  document.querySelector('#service-choice').hidden=false;
+  updateFields();
+  document.addEventListener('languagechange', translateChoices);
+  choice.addEventListener('change',updateFields);
+  enquiry.addEventListener('input',()=>preview.hidden=true);
+  enquiry.addEventListener('submit',event=>{
+    event.preventDefault();
+    const lines=[];
+    for(const field of enquiry.elements){
+      if(field.disabled || !field.name || !field.value || field===subject)continue;
+      const label=field.labels[0].querySelector('span')?.textContent || field.labels[0].firstChild.textContent;
+      const value=field===choice?choice.selectedOptions[0].textContent:field.value;
+      lines.push(label+': '+value);
+    }
+    const body=lines.join('\n');
+    const url=enquiry.action+'?subject='+encodeURIComponent(subject.value)+'&body='+encodeURIComponent(body);
+    const link=preview.querySelector('a');
+    link.href=url;
+    link.hidden=url.length>1900;
+    preview.querySelector('textarea').value=subject.value+'\n\n'+body;
+    preview.hidden=false;
+    preview.focus();
+  });
+}
+
+const search = document.querySelector('#archive-search');
+if (search) {
+  const cards = [...document.querySelectorAll('.analysis-archive-grid .analysis-card')];
+  const fold = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const selectors = [...search.form.querySelectorAll('select')];
+  const values = (card,key) => (card.dataset[key] || '').split('|').filter(Boolean);
+  const words = {
+    all:['All','Alle','Todos'],team:['Team analysis','Teamanalyse','Análisis de equipo'],
+    series:['Series','Serie','Serie'],scouting:['Player scouting','Spielerscouting','Scouting individual']
+  };
+  function populate(){
+    const language = ['en','de','es'].indexOf(document.documentElement.lang);
+    for(const select of selectors) {
+      const current = select.value;
+      const options = [...new Set(cards.flatMap(c => values(c,select.name)))].sort();
+      if(select.name==='season') options.reverse();
+      select.replaceChildren(new Option(words.all[language],''));
+      for(const value of options) select.add(new Option(words[value]?.[language] || value,value));
+      select.value = current;
+    }
+  }
+  function filter(){
+    const query = fold(search.value.trim());
+    for (const card of cards) {
+      const terms = [card.textContent,card.pathname,...Object.values(card.dataset)].join(' ');
+      card.hidden = !fold(terms).includes(query) ||
+        selectors.some(s => s.value && !values(card,s.name).includes(s.value));
+    }
+    const count = cards.filter(c => !c.hidden).length;
+    document.querySelector('#archive-count').textContent = count + ' / ' + cards.length;
+    document.querySelector('#archive-empty').hidden = count!==0;
+  }
+  search.form.addEventListener('submit', event=>event.preventDefault());
+  search.form.addEventListener('input', filter);
+  search.form.addEventListener('change', filter);
+  search.form.addEventListener('reset',event=>{
+    event.preventDefault();
+    search.value='';
+    for(const select of selectors) select.value='';
+    filter();
+    search.focus();
+  });
+  document.addEventListener('languagechange',()=>{populate();filter()});
+  populate();
+  filter();
+}
