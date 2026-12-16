@@ -1,0 +1,173 @@
+{
+  "/about/": {
+    "media": []
+  },
+  "/analysis/bayern-2020/": {
+    "theme": "theme-bayern",
+    "media": [
+      "images/2020_header.jxl",
+      "images/bayernframe_1 (1).png",
+      "images/bayernframe_1 (2).png",
+      "images/bayernframe_1 (3).png",
+      "images/bayernframe_1 (4).png",
+      "images/bayernframe_1 (5).png",
+      "images/2fmstadio_bayern.mp4",
+      "images/fmstadio_bayern.mp4"
+    ]
+  },
+  "/analysis/champions-league-series/": {
+    "media": [
+      "images/champions-league-series-cover.svg",
+      "images/_M_28379_qieuts.png",
+      "images/XI4DIZZ7URMA5LUDUSERKVHCIA.jpg",
+      "images/team-celebrating-with-trophy.webp",
+      "yhj1yptbuf3uy3qj7wu7.avif",
+      "images/5166.webp",
+      "images/2020_header.jxl",
+      "images/_107201274_gettyimages-1147394018.jpg"
+    ]
+  },
+  "/analysis/chelsea-2021/": {
+    "theme": "theme-chelsea",
+    "media": [
+      "images/5166.webp",
+      "images/chelfmstadio.mp4",
+      "images/chelsea.png",
+      "images/fmstadio_chelsea.mp4",
+      "images/fmstadio_chelsea (1).mp4"
+    ]
+  },
+  "/analysis/": {
+    "media": [
+      "images/champions-league-series-cover.svg",
+      "images/_M_28379_qieuts.png",
+      "images/XI4DIZZ7URMA5LUDUSERKVHCIA.jpg",
+      "yhj1yptbuf3uy3qj7wu7.avif",
+      "images/2020_header.jxl",
+      "images/5166.webp",
+      "images/team-celebrating-with-trophy.webp",
+      "images/_107201274_gettyimages-1147394018.jpg"
+    ]
+  },
+  "/analysis/liverpool-2019/": {
+    "theme": "theme-liverpool",
+    "media": [
+      "images/_107201274_gettyimages-1147394018.jpg",
+      "images/livpfmstadio.mp4",
+      "images/cl19liv_1.png",
+      "images/cl19liv_2.png",
+      "images/cl19liv_3.png",
+      "images/cl19liv_4.png",
+      "images/cl19liv_5.png",
+      "images/cl19liv_6.png",
+      "images/cl19liv_7.png",
+      "images/cl19liv_8.png",
+      "images/fm19stadio_liv.mp4"
+    ]
+  },
+  "/analysis/manchester-city-2023/": {
+    "theme": "theme-city",
+    "media": [
+      "images/team-celebrating-with-trophy.webp",
+      "images/fmstadio_city.mp4",
+      "images/fmstadio_city (1).mp4",
+      "images/fmstadio_city (2).mp4"
+    ]
+  },
+  "/analysis/psg-2024-26/": {
+    "theme": "theme-psg",
+    "media": [
+      "images/_M_28379_qieuts.png",
+      "images/fmstadio_psg_23_.mp4",
+      "images/frame_7 (1).png",
+      "images/frame_7 (2).png",
+      "images/frame_7 (3).png",
+      "images/frame_7 (4).png",
+      "images/frame_7 (5).png",
+      "images/fmstadio_psg_24_25 .mp4",
+      "images/fmstadio_psg_23_ (1).mp4",
+      "images/fmstadio_psg_24_web.mp4",
+      "images/fmstadio_psg_24_ (2).mp4",
+      "images/fmstadio_psg_23__-_copy.mp4",
+      "images/fmstadio_psg_23__-_copy (2).mp4",
+      "images/fmstadio_psg_23__-_copy (3).mp4",
+      "images/wp16385033-paris-saint-germain-uefa-champions-league-2026-champions-wallpapers.webp",
+      "images/frame_1.png",
+      "images/frame_2.png",
+      "images/frame_3.png",
+      "images/frame_4.png",
+      "images/frame_5.png",
+      "images/frame_6.png"
+    ]
+  },
+  "/analysis/real-madrid-2022/": {
+    "theme": "theme-real",
+    "media": [
+      "yhj1yptbuf3uy3qj7wu7.avif",
+      "images/21.png",
+      "images/21_2.png",
+      "images/21_3.png",
+      "images/21_4.png",
+      "images/21_5.png",
+      "images/fr_1.png",
+      "images/fr_2.png",
+      "images/fr_3.png",
+      "images/fr_4.png",
+      "images/cl21_1.png",
+      "images/cl21_2.png",
+      "images/cl21_3.png",
+      "images/cl21_4.png",
+      "images/cl21_5.png",
+      "images/cl21_6.png"
+    ]
+  },
+  "/analysis/real-madrid-2024/": {
+    "theme": "theme-real",
+    "media": [
+      "images/XI4DIZZ7URMA5LUDUSERKVHCIA.jpg",
+      "images/rframe_1 (1).png",
+      "images/rframe_1 (2).png",
+      "images/rframe_1 (3).png",
+      "images/rframe_1 (4).png",
+      "images/rframe_1 (5).png",
+      "images/rframe_1 (6).png",
+      "images/rmframe_1.png",
+      "images/clframe_1 (1).png",
+      "images/clframe_1 (2).png",
+      "images/clframe_1 (3).png",
+      "images/mitframe_4 (1).png",
+      "images/mitframe_4 (2).png",
+      "images/mitframe_4 (3).png",
+      "images/mitframe_4 (4).png"
+    ]
+  },
+  "/contact/": {
+    "media": []
+  },
+  "/": {
+    "media": [
+      "images/champions-league-series-cover.svg",
+      "images/_M_28379_qieuts.png",
+      "images/XI4DIZZ7URMA5LUDUSERKVHCIA.jpg",
+      "images/team-celebrating-with-trophy.webp",
+      "yhj1yptbuf3uy3qj7wu7.avif",
+      "images/5166.webp",
+      "images/2020_header.jxl",
+      "images/_107201274_gettyimages-1147394018.jpg",
+      "images/dfl-obj-j025r8-dfl-clu-j00079-dfl-sea-0001ka.avif"
+    ]
+  },
+  "/scouting/gilberto-mora/": {
+    "theme": "theme-mexico",
+    "media": [
+      "images/dfl-obj-j025r8-dfl-clu-j00079-dfl-sea-0001ka.avif",
+      "images/image.png",
+      "images/Timeline 1.mp4"
+    ]
+  },
+  "/scouting/": {
+    "media": [
+      "images/dfl-obj-j025r8-dfl-clu-j00079-dfl-sea-0001ka.avif"
+    ]
+  }
+}
