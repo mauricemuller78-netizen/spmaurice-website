@@ -1,0 +1,128 @@
+[
+  {
+    "id": "scouting",
+    "eur": 89,
+    "days": "2–3",
+    "title": [
+      "Scouting Report",
+      "Scouting-Bericht",
+      "Informe de scouting"
+    ],
+    "description": [
+      "Which decisions hold up under pressure? I assess a player’s role, movement and choices in the context of the team.",
+      "Welche Entscheidungen halten dem Druck stand? Ich bewerte Rolle, Laufwege und Entscheidungen im Mannschaftskontext.",
+      "¿Cómo decide bajo presión? Analizo el rol, los movimientos y las decisiones del jugador dentro de su equipo."
+    ],
+    "brief": [
+      "Player, team, matches and the role you are assessing.",
+      "Spieler, Team, Spiele und die Rolle, die du bewerten möchtest.",
+      "Jugador, equipo, partidos y el rol que quieres evaluar."
+    ],
+    "available": true
+  },
+  {
+    "id": "scouting_clips",
+    "eur": 149,
+    "days": "3–4",
+    "title": [
+      "Scouting + Video Clips",
+      "Scouting + Videoclips",
+      "Scouting + vídeos"
+    ],
+    "description": [
+      "I pair a written assessment with selected clips so your staff can review the moments behind each observation.",
+      "Ich ergänze den schriftlichen Bericht um ausgewählte Clips, damit ihr die Beobachtungen an konkreten Szenen prüfen könnt.",
+      "Acompaño el informe con clips seleccionados para que tu equipo revise las jugadas que sustentan cada observación."
+    ],
+    "brief": [
+      "Player, focus areas and footage you have permission to share.",
+      "Spieler, Schwerpunkte und Videomaterial, das du teilen darfst.",
+      "Jugador, aspectos clave y grabaciones que tengas permiso para compartir."
+    ],
+    "available": true
+  },
+  {
+    "id": "match",
+    "eur": 149,
+    "days": "2–3",
+    "title": [
+      "Match Analysis",
+      "Spielanalyse",
+      "Análisis de partido"
+    ],
+    "description": [
+      "I reconstruct the turning points of one match, from build-up and pressing to the spaces left after losing possession.",
+      "Ich untersuche die Wendepunkte eines Spiels, vom Aufbau und Pressing bis zu den Räumen nach Ballverlust.",
+      "Estudio los momentos decisivos de un partido, desde la salida de balón y la presión hasta los espacios tras pérdida."
+    ],
+    "brief": [
+      "Fixture, competition, date and the questions you want answered.",
+      "Partie, Wettbewerb, Datum und deine konkreten Fragen.",
+      "Partido, competición, fecha y las preguntas que quieres resolver."
+    ],
+    "available": true
+  },
+  {
+    "id": "opponent",
+    "eur": 249,
+    "days": "3–5",
+    "title": [
+      "Opponent Report",
+      "Gegneranalyse",
+      "Análisis del rival"
+    ],
+    "description": [
+      "I compare several matches to identify recurring build-up routes, pressing triggers and set-piece routines you can prepare for.",
+      "Ich vergleiche mehrere Spiele und zeige wiederkehrende Aufbauwege, Pressingauslöser und Standards für deine Spielvorbereitung.",
+      "Comparo varios partidos para detectar patrones de salida, señales de presión y acciones a balón parado que puedes preparar."
+    ],
+    "brief": [
+      "Opponent, upcoming fixture and reference matches.",
+      "Gegner, nächste Partie und Referenzspiele.",
+      "Rival, próximo encuentro y partidos de referencia."
+    ],
+    "available": true
+  },
+  {
+    "id": "monthly",
+    "eur": 649,
+    "days": "",
+    "title": [
+      "Monthly Analysis Package",
+      "Monatliches Analysepaket",
+      "Paquete mensual de análisis"
+    ],
+    "description": [
+      "I plan recurring reports around your fixture list or scouting priorities and agree a delivery schedule with you.",
+      "Ich plane regelmäßige Berichte nach deinem Spielplan oder deinen Scouting-Prioritäten und stimme die Termine mit dir ab.",
+      "Planifico informes periódicos según tu calendario o tus prioridades de scouting y acordamos las entregas."
+    ],
+    "brief": [
+      "Reporting frequency, priorities and key dates.",
+      "Berichtsrhythmus, Prioritäten und wichtige Termine.",
+      "Frecuencia, prioridades y fechas clave."
+    ],
+    "available": true
+  },
+  {
+    "id": "custom",
+    "eur": null,
+    "days": "",
+    "title": [
+      "Custom Analysis Package",
+      "Individuelles Analysepaket",
+      "Análisis a medida"
+    ],
+    "description": [
+      "Bring me a specific tactical or recruitment question. I’ll propose the matches, evidence and format that best answer it.",
+      "Nenne mir deine taktische oder personelle Fragestellung. Ich schlage passende Spiele, Belege und ein Format vor.",
+      "Cuéntame tu pregunta táctica o de selección de jugadores. Te propondré partidos, evidencias y un formato adecuado."
+    ],
+    "brief": [
+      "Your objective, audience, available material and preferred deadline.",
+      "Ziel, Zielgruppe, vorhandenes Material und Wunschtermin.",
+      "Objetivo, destinatarios, material disponible y fecha deseada."
+    ],
+    "available": true
+  }
+]
