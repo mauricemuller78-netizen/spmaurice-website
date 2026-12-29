@@ -1,0 +1,7 @@
+/* Only the wide match still needs a different frame. */
+.slideshow-stage:has(.slide.active[src$="/8-1.webp"]){aspect-ratio:1680/704}
+/* On phones trim the outer stands without cutting into the pitch. */
+@media(max-width:680px){
+  .slideshow-stage:not(:has(.slide.active[src$="/8-1.webp"])){aspect-ratio:1.4}
+  .slideshow-stage .slide:not([src$="/8-1.webp"]){object-fit:cover}
+}

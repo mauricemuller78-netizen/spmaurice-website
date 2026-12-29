@@ -4,6 +4,7 @@ import {dirname,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 const here=dirname(fileURLToPath(import.meta.url))
 const source=process.argv[2]||'madrid'
+if(source==='madrid'){await import('./classic.mjs');process.exit(0)}
 const blocks=key=>read(resolve(here,source+key+'.txt'),'utf8').trim().split(/\n\s*\n/).map(x=>x.split('\n'))
 const [intro,...sections]=blocks(''),figures=blocks('-figures')
 const cfg=JSON.parse(read(resolve(here,source+'.json')))

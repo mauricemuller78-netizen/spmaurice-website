@@ -1,88 +1,53 @@
 const assert=require('node:assert/strict')
 const {chromium}=require('playwright')
+const {execFileSync}=require('node:child_process')
+const path='analysis/real-madrid-2016-18/'
+const original=execFileSync('git',['show','b99fc6b:'+path+'index.html'],{encoding:'utf8'})
 ;(async()=>{
  const b=await chromium.launch({executablePath:process.env.BROWSER_PATH})
  try{
  for(const [width,height] of [[1440,940],[390,844],[320,670]]){
  const p=await b.newPage({viewport:{width,height},hasTouch:width<500})
- p.setDefaultTimeout(5000)
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
- await p.emulateMedia({reducedMotion:'reduce'})
- await p.goto((process.env.BASE||'http://127.0.0.1:4818')+'/analysis/real-madrid-2016-18/')
+ await p.goto((process.env.BASE||'http://127.0.0.1:4818')+'/'+path)
  for(const lang of ['de','es','en']){
  await p.click('[data-lang='+lang+']')
- const result=await p.evaluate(async lang=>{
+ const result=await p.evaluate(async({lang,original})=>{
  const check=(c,msg)=>{if(!c)throw Error(msg)}
- const figures=[...document.querySelectorAll('figure.tactics')]
- check(figures.length===6,'galleries')
+ const old=new DOMParser().parseFromString(original,'text/html')
+ const structure=doc=>[...doc.querySelectorAll('main *')].filter(x=>!x.matches('a.text-link')).map(x=>[x.tagName,x.className,x.getAttribute('src')])
+ check(JSON.stringify(structure(old))===JSON.stringify(structure(document)),'original layout')
+ if(lang==='en')for(const [i,h] of [...document.querySelectorAll('h1,h2,h3')].entries())check(h.textContent===old.querySelectorAll('h1,h2,h3')[i].textContent,h.textContent)
+ check(!document.querySelector('.editorial,.viewer,.chapter-index,link[href="/editorial.css"]'),'redesign')
  check(document.documentElement.lang===lang,'language')
- check([...document.querySelectorAll('.chapter-index a')].filter(a=>document.getElementById(a.hash.slice(1))).length===6,'anchors')
- for(const el of document.querySelectorAll('.editorial [data-de]'))if(lang!=='en')check(el.textContent===el.dataset[lang],el.textContent)
- let count=0
+ for(const el of document.querySelectorAll('main [data-de]'))if(lang!=='en')check((el.alt||el.textContent)===el.dataset[lang],el.outerHTML.slice(0,100))
+ const figures=[...document.querySelectorAll('[data-slideshow]')]
+ check(figures.length===6,'galleries')
+ let n=0
  for(const f of figures){
- const buttons=f.querySelectorAll('.controls button')
- const tabs=f.querySelectorAll('.picker button')
- const current=()=>f.querySelector('.plate:not([hidden])')
- const title=()=>current().querySelector('strong').textContent
- for(const [i,t] of tabs.entries()){
+ const dots=f.querySelectorAll('.dot')
+ const images=f.querySelectorAll('.slide')
+ for(const [i,t] of dots.entries()){
  t.click()
- const img=current().querySelector('img')
+ const img=f.querySelector('.slide.active')
  img.loading='eager'
  await img.decode()
- check(img.naturalWidth>=1680&&img.alt.startsWith(title()),'image '+img.src)
- check(current()===f.querySelectorAll('.plate')[i],'order')
- check(document.documentElement.scrollWidth<=innerWidth,'overflow '+innerWidth+' '+document.documentElement.scrollWidth)
- if(!buttons[2].hidden){
- const ratio=img.width/img.parentElement.clientWidth
- check(ratio>1.7&&ratio<1.75,'crop')
- buttons[2].click()
- check(img.width===img.parentElement.clientWidth,'original')
- buttons[2].click()
+ check(img===images[i]&&img.naturalWidth>=1680&&img.alt.length>14,'slide '+img.src)
+ check(document.documentElement.scrollWidth<=innerWidth,'overflow '+innerWidth)
+ if(img.src.endsWith('8-1.webp'))check(Math.abs(img.width/img.height-1680/704)<.03,'still')
+ else check(img.width/img.height>1.3,'pitch')
+ n++
  }
- count++
+ f.querySelector('.next').click()
+ check(images[0].classList.contains('active'),'next')
+ f.querySelector('.prev').click()
+ check(images[images.length-1].classList.contains('active'),'prev')
+ dots[0].click()
  }
- buttons[1].click()
- check(tabs[0].ariaPressed==='true','wrap')
- buttons[0].click()
- check(tabs[tabs.length-1].ariaPressed==='true','back')
- tabs[0].click()
- }
- return count
- },lang)
+ return n
+ },{lang,original})
  assert.equal(result,26)
- for(const a of await p.locator('.chapter-index a').all()){
-   await a.click()
-   await p.waitForFunction(()=>{const r=document.getElementById(location.hash.slice(1))?.getBoundingClientRect();return r&&r.top>=74&&r.top<innerHeight})
- }
- if(width<500){
-   const f=p.locator('.tactics').first()
-   await f.locator('.frame').first().evaluate(frame=>{
-     const touch=x=>new Touch({identifier:1,target:frame,clientX:x,clientY:100})
-     frame.dispatchEvent(new TouchEvent('touchstart',{touches:[touch(260)]}))
-     frame.dispatchEvent(new TouchEvent('touchend',{changedTouches:[touch(45)]}))
-   })
-   assert.equal(await f.locator('output').innerText(),'2 / 6')
-   await f.locator('.controls button').first().click()
- }
- for(let j=0;j<6;j++){
- const f=p.locator('figure.tactics').nth(j)
- await f.locator('.controls button').last().click()
- const d=p.locator('dialog[open]')
- await d.locator('.controls button').nth(4).click()
- assert(await d.locator('.zoomed').evaluate(el=>el.scrollWidth>el.clientWidth))
- await p.keyboard.press('ArrowRight')
- assert.equal(await d.locator('output').innerText().then(x=>x[0]),'2')
- await p.keyboard.press('Escape')
- await p.waitForSelector('dialog[open]',{state:'detached'})
- await p.waitForSelector('.chapter > figure:nth-of-type(1)')
- }
- if(lang==='de'&&process.env.PREVIEW){
- await p.locator('.chapter-index').evaluate(e=>e.scrollIntoView())
- await p.screenshot({path:'/tmp/toc'+width+'.jpg'})
- await p.locator('figure').first().evaluate(f=>window.scrollBy(0,f.getBoundingClientRect().top-80))
- await p.screenshot({path:'/tmp/gallery'+width+'.jpg'})
- }
  console.log(width,lang,result,'OK')
  }
  assert.deepEqual(errors,[])
